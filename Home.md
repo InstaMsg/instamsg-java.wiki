@@ -70,7 +70,17 @@ Anyhow, any other IDE, or even command-line will work perfect too.
 ##2)
 Create a folder for the new-device, in which the **Device-Specific** code will be implemented.  
 
-`cp -r device/stub/ device/test_device`
+`cp -r device/stub/ device/testDevice`
+
+##3)
+Correct the package-names at the top (if required) on each file present in **device/testDevice**.
+In particular, the top-line will be needed to be changed from 
+
+`package device.stub.instamsg;`   
+
+to
+
+`package device.testDevice.instamsg;`   
 
 ##3)  
 Open the file
