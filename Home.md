@@ -91,7 +91,7 @@ to
 
 
 ##4)
-In **common/instamsg/driver/InstaMsg.java**, change the line
+In **config/DeviceConstants.java**, change the line
 
 `public static final String DEVICE_NAME     =   "";`   
 
@@ -102,7 +102,7 @@ to
 
 
 ##5) 
-Add the following in **common/instamsg/driver/ModulesProviderFactory.java**
+Add the following in **config/ModulesProviderFactory.java**
 
 `else if(device.equals("testDevice")){     
 	return new device.testDevice.instamsg.ModulesProvider();    
@@ -111,7 +111,7 @@ Add the following in **common/instamsg/driver/ModulesProviderFactory.java**
 
 
 ##6) (Only applicable for GSM-devices)  
-In **common/instamsg/driver/InstaMsg.java**, change the line
+In **config/DeviceConstants.java**, change the line
 
 `public static final boolean GSM_DEVICE     =   false;`   
 
@@ -222,7 +222,7 @@ As is evident in steps 11) and 12), there is no connectivity, hence none of the 
 Please refer **device/linux/instamsg/DeviceSocket.java** for example-implementations.
 
 #14)
-If the implementation in 13) is secure, change the line in **common/instamsg/driver/InstaMsg.java**,
+If the implementation in 13) is secure, change the line in **config/DeviceConstants.java**,
 
 `public static final boolean SSL_SOCKET     =   false;`   
 
