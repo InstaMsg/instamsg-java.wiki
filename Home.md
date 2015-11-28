@@ -395,10 +395,10 @@ Please refer **device/linux/instamsg/DeviceConfig.java** for example-implementat
 
 #User-APIs
 
-* [Messaging-APIs](https://github.com/InstaMsg/instamsg-c/blob/master/common/instamsg/driver/include/instamsg.h#L126)  
+* [Messaging-APIs](https://github.com/InstaMsg/instamsg-java/blob/master/common/instamsg/driver/MessagingAPIs.java)  
 
-* [Log-APIs](https://github.com/InstaMsg/instamsg-c/blob/master/common/instamsg/driver/include/log.h#L33)   
+* [Log-APIs](https://github.com/InstaMsg/instamsg-java/blob/master/common/instamsg/driver/LogAPIs.java)   
 
-* [Config-APIs](https://github.com/InstaMsg/instamsg-c/blob/master/common/instamsg/driver/include/config.h#L29)  
+* [Config-APIs](https://github.com/InstaMsg/instamsg-java/blob/master/common/instamsg/driver/ConfigAPIs.java)  
 Please note for this to work, the [kernel-config-APIs](https://github.com/InstaMsg/instamsg-java/wiki#config-apis) must be implemented first (just one-time-process, as with every other InstaMsg-Kernel-API).
 
