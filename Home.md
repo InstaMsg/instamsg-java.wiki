@@ -238,37 +238,45 @@ For GSM devices, additional method needs to be implemented in **device/testDevic
 
 
 ##16)
-Re-compile the binaries, as per step 4).
+On **first** instance of the particular test_device, run the main-function of **subscriber** app, and following logs should be seen ::
 
-##17)
-On **first** instance of the particular test_device, run the **subscriber** binary as ::
 
-`./build/subscriber/test_device/instamsg`
-
-and the following logs are observed in the log-interface of this first-instance ::
-
-`TCP-SOCKET UNDERLYING_MEDIUM INITIATED FOR HOST = [platform.instamsg.io], PORT = [1883].`  
-`Device-UUID :: [TEST-DEVICE:UUID:Key-1]`  
-`Connected successfully to InstaMsg-Server.`   
-`Not publishing empty-message to topic [instamsg/client/session]`   
-`Not publishing empty-message to topic [instamsg/client/metadata]`   
-`Not publishing empty-message to topic [instamsg/client/signalinfo]`    
+`TCP-SOCKET UNDERLYING_MEDIUM INITIATED FOR HOST = [platform.instamsg.io], PORT = [1883].`    
+`Device-UUID :: [TEST-DEVICE:UUID:Key-1]`    
+`Received client-id from server via PROVACK [d0f52040-a890-11e4-bf6e-404014d5dd81]`    
+``    
+`The special-topics value :: `    
+``    
+`FILES_TOPIC = [instamsg/clients/d0f52040-a890-11e4-bf6e-404014d5dd81/files]`    
+`REBOOT_TOPIC = [instamsg/clients/d0f52040-a890-11e4-bf6e-404014d5dd81/reboot]`   
+`ENABLE_SERVER_LOGGING_TOPIC = [instamsg/clients/d0f52040-a890-11e4-bf6e-404014d5dd81/enableServerLogging]`    
+`SERVER_LOGS_TOPIC = [instamsg/clients/d0f52040-a890-11e4-bf6e-404014d5dd81/logs]`    
+`FILE_UPLOAD_URL = [/api/beta/clients/d0f52040-a890-11e4-bf6e-404014d5dd81/files]`    
+`CONFIG_FROM_SERVER_TO_CLIENT = [instamsg/clients/d0f52040-a890-11e4-bf6e-404014d5dd81/config/serverToClient]`    
+``    
+``    
+`Connected successfully to InstaMsg-Server.`    
+``    
+``    
+`Not publishing empty-message to topic [instamsg/client/session]`    
+`Not publishing empty-message to topic [instamsg/client/metadata]`     
+`Not publishing empty-message to topic [instamsg/client/signalinfo]`     
+`[CONFIG] Using value [180] for key [PING_REQ_INTERVAL] of type INTEGER`    
+`Publishing message [{'key' : 'PING_REQ_INTERVAL',  'type' : '1',  'val' : '180',  'desc' : 'Keep-Alive Interval between Device and InstaMsg-Server'}] to topic [instamsg/client/config/clientToServer]`     
+`Published successfully.`    
+``    
+`[CONFIG] Using value [3] for key [COMPULSORY_SOCKET_READ_AFTER_MQTT_PUBLISH_INTERVAL] of type INTEGER`    
+`Publishing message [{'key' : 'COMPULSORY_SOCKET_READ_AFTER_MQTT_PUBLISH_INTERVAL',  'type' : '1',  'val' : '3',  'desc' : 'This variable controls after how many MQTT-Publishes a compulsory socket-read is done. This prevents any socket-pverrun errors (particularly in hardcore embedded-devices'}] to topic [instamsg/client/config/clientToServer]`   
+`Published successfully.`    
+``    
 `Subscribing to topic [listener_topic]`    
-`Subscribed successfully.`  
+`Subscribed successfully.`     
+``    
+`SUBACK received for msg-id [3]`    
+`Time to play ping-pong with server !!!`    
+``     
+`PINGRESP received... relations are intact !!`     
 
-`Received client-id from server via PROVACK [d0f52040-a890-11e4-bf6e-404014d5dd81]`  
-
-
-`The special-topics value :: `  
-
-
-`FILES_TOPIC = [instamsg/clients/d0f52040-a890-11e4-bf6e-404014d5dd81/files],`  
-`REBOOT_TOPIC = [instamsg/clients/d0f52040-a890-11e4-bf6e-404014d5dd81/reboot],`  
-`ENABLE_SERVER_LOGGING_TOPIC = [instamsg/clients/d0f52040-a890-11e4-bf6e-404014d5dd81/enableServerLogging],`  
-`SERVER_LOGS_TOPIC = [instamsg/clients/d0f52040-a890-11e4-bf6e-404014d5dd81/logs],`  
-`FILE_UPLOAD_URL = [/api/beta/clients/d0f52040-a890-11e4-bf6e-404014d5dd81/files]`
-
-`SUBACK received for msg-id [1]`  
 
 **As is seen, the "subscriber" binary has successfully subscribed to "listener_topic" (confirmed by receipt of SUBACK), and will receive messages whenever someone publishes messages on this "listener_topic".**
 
