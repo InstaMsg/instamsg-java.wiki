@@ -61,8 +61,11 @@ So, all in all, in the process of porting, we will be concerned in implementing 
 ##1)
 Clone the repository
 
-`git clone git@github.com:InstaMsg/instamsg-c.git`  
-`cd instamsg-c`
+`git clone https://github.com/InstaMsg/instamsg-java.git`  
+`cd instamsg-java`
+
+This code is an eclipse-project, so it may be imported into eclipse.
+Anyhow, any other IDE, or even command-line will work perfect too.
 
 ##2)
 Create a folder for the new-device, in which the **Device-Specific** code will be implemented.  
