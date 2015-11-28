@@ -405,7 +405,7 @@ Please note for this to work, the [kernel-config-APIs](https://github.com/InstaM
 
 #Writing new-application
 
-With the InstaMsg-Kernal APIs implemented as part of the above publisher/subscriber binary, new application can be simply written by calling the following method ::
+With the InstaMsg-Kernel APIs implemented as part of the above publisher/subscriber binary, new application can be simply written by calling the following method ::
 
 `public static void start(InitialCallbacks callbacks, int businessLogicInterval)`   
 
