@@ -137,7 +137,7 @@ Please see **device/linux/instamsg/DeviceLogger.java** for example-implementatio
 
  
 
-##7)
+##8)
 Also, the following methods need to be implemented in **device/testDevice/instamsg/DeviceTime.java**, else there will be hangs/NLPs ::
 
 * `public void initGlobalTimer()`  
@@ -147,7 +147,7 @@ Also, the following methods need to be implemented in **device/testDevice/instam
 
 Please refer **device/linux/instamsg/DeviceTime.java** for example-implementations.
 
-##8)
+##9)
 Lastly, implement the following method in **device/testDevice/instamsg/DeviceMisc.java**
 
 `public String getDeviceUuid()`  
@@ -159,9 +159,9 @@ Let's say, above method provides the following values for our two instances of t
 * Instance-1 ==> TEST-DEVICE:UUID:Key-1
 * Instance-2 ==> TEST-DEVICE:UUID:Key-2
 
-##9)
+##10)
 
-Provision the above two devices, using the corresponding value returned from step-7 as the **provisioning-id**. Please refer the following link for provisioning-details ::
+Provision the above two devices, using the corresponding value returned from step-9 as the **provisioning-id**. Please refer the following link for provisioning-details ::
 
 [Provisioning Device On InstaMsg-Server](https://docs.google.com/document/d/1Xqg0x25X1Nn_TkuZ90ZCQuBAOq75qIvZyntXyqz1JaA/edit?usp=sharing)
 
