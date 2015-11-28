@@ -281,7 +281,7 @@ On **first** instance of the particular test_device, run the main-function of **
 **As is seen, the "subscriber" binary has successfully subscribed to "listener_topic" (confirmed by receipt of SUBACK), and will receive messages whenever someone publishes messages on this "listener_topic".**
 
 
-##18)
+##17)
 On **second** instance of the particular test_device, run the main-function of **subscriber** app, and following logs should be seen ::
   
 `Device-UUID :: [TEST-DEVICE:UUID:Key-2]`    
@@ -349,7 +349,7 @@ On **second** instance of the particular test_device, run the main-function of *
 `PUBCOMP received for msg-id [8]`   
 
 
-##19)
+##18)
 Finally, back to **first** instance running the **subscriber**, we observe that the messages published from **publisher** are received on **subscriber** ::
 
 `Test 1`  
