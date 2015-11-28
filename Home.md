@@ -89,63 +89,29 @@ In **common/instamsg/driver/InstaMsg.java**, change the line
 
 to
 
-`public static final String DEVICE_NAME     =   "testDevice";`   
+`public static final String DEVICE_NAME     =   "testDevice";` 
 
-##3)  
-Open the file
+##5) (Only applicable for GSM-devices)  
+In **common/instamsg/driver/InstaMsg.java**, change the line
 
-`vim device/test_device/instamsg/Makefile`  
+`public static final boolean GSM_DEVICE     =   false;`   
 
-and change the following to the compiler that is to be used for compiling-code for this device.
+to
 
-`# Compile-cum-Link command for the platform.`  
-`#`  
-`# Please note that compilation-and-linking is done all in one step`  
-`# (and not in two separate "compile" and "link" steps).`  
-`#`  
-`COMPILE_COMMAND="gcc "`  
-
-Also, if the device is an embedded-device, the code would also need to be flashed on the device. That can be done by specifying the extra commands via the following section ::
-
-`# Any final commands that need to be run.`  
-`#`  
-`# Most-likely, these commands would (prepare to) flash the`  
-`# binaries on the end-device.`  
-`#`  
-`# For this, these commands would need to require the location`  
-`# of the output-directory of "instamsg" binary.`  
-`#`  
-`# Whenever this is required, use OUT_DIR (without any dollar`  
-`# sign or anything), and the main builder-script will take`  
-`# care of that.`  
-`#`  
-`# For example,`  
-`#`  
-`#             device_flashing_binary OUT_DIR/instamsg /dev/devID`  
-`#`  
-`#declare -a FINAL_COMMANDS=("command-1" "command-2" "and" "so" "on") `  
-
-##4)
-Choose the implementation of "sg_sprintf", by defining the proper value in **device/test_device/instamsg/device_defines.h**
-
-The default implementation (built-in into InstaMsg) can be seen in **device/stub/instamsg/device_defines.h**. A device-specific implementation-reference has been defined **device/linux_desktop/instamsg/device_defines.h**
-
-##5)  
-Next, run the following two commands, which compile the "publisher" and "subscriber" binaries for test_device.  
-
-Both these commands must run successfully without any errors. If not, the file **device/test_device/instamsg/Makefile** needs to be re-examined and modified accordingly.  
-
-***Please do not move forward, unless the commands run to perfection. There is no point moving forward if this step is not passed successfully***.
-
-`./build_binary.sh publisher test_device`  
-`./build_binary.sh subscriber test_device`
+`public static final boolean GSM_DEVICE     =   true;`  
 
 ##6)  
-Now, that the binaries are compiled, we must run them.
-But before that, we need a "logger", by which we can track what the binary is doing.
+Now, before we can run anything, we need a "logger", by which we can track what the binary is doing.
 
 (Unfortunately), this section is in **Device-Specific** section, and the device will have to implement the logging interface.
 
+So, following methods need to be implemented in **device/testDevice/instamsg/DeviceLogger.java**
+
+`public void initLogger()`    
+`public InstaMsg.ReturnCode loggerWrite(byte[] buffer, int len)`    
+`public void releaseLogger()`    
+
+Please see **device/linux/instamsg/DeviceLogger.java** for example-implementations.
 Two options exist ::
 
 ####File-System-Based Logger
