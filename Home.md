@@ -244,37 +244,37 @@ On **first** instance of the particular test_device, run the main-function of **
 `TCP-SOCKET UNDERLYING_MEDIUM INITIATED FOR HOST = [platform.instamsg.io], PORT = [1883].`    
 `Device-UUID :: [TEST-DEVICE:UUID:Key-1]`    
 `Received client-id from server via PROVACK [d0f52040-a890-11e4-bf6e-404014d5dd81]`    
-``    
+
 `The special-topics value :: `    
-``    
+
 `FILES_TOPIC = [instamsg/clients/d0f52040-a890-11e4-bf6e-404014d5dd81/files]`    
 `REBOOT_TOPIC = [instamsg/clients/d0f52040-a890-11e4-bf6e-404014d5dd81/reboot]`   
 `ENABLE_SERVER_LOGGING_TOPIC = [instamsg/clients/d0f52040-a890-11e4-bf6e-404014d5dd81/enableServerLogging]`    
 `SERVER_LOGS_TOPIC = [instamsg/clients/d0f52040-a890-11e4-bf6e-404014d5dd81/logs]`    
 `FILE_UPLOAD_URL = [/api/beta/clients/d0f52040-a890-11e4-bf6e-404014d5dd81/files]`    
 `CONFIG_FROM_SERVER_TO_CLIENT = [instamsg/clients/d0f52040-a890-11e4-bf6e-404014d5dd81/config/serverToClient]`    
-``    
-``    
+
+
 `Connected successfully to InstaMsg-Server.`    
-``    
-``    
+
+
 `Not publishing empty-message to topic [instamsg/client/session]`    
 `Not publishing empty-message to topic [instamsg/client/metadata]`     
 `Not publishing empty-message to topic [instamsg/client/signalinfo]`     
 `[CONFIG] Using value [180] for key [PING_REQ_INTERVAL] of type INTEGER`    
 `Publishing message [{'key' : 'PING_REQ_INTERVAL',  'type' : '1',  'val' : '180',  'desc' : 'Keep-Alive Interval between Device and InstaMsg-Server'}] to topic [instamsg/client/config/clientToServer]`     
 `Published successfully.`    
-``    
+
 `[CONFIG] Using value [3] for key [COMPULSORY_SOCKET_READ_AFTER_MQTT_PUBLISH_INTERVAL] of type INTEGER`    
 `Publishing message [{'key' : 'COMPULSORY_SOCKET_READ_AFTER_MQTT_PUBLISH_INTERVAL',  'type' : '1',  'val' : '3',  'desc' : 'This variable controls after how many MQTT-Publishes a compulsory socket-read is done. This prevents any socket-pverrun errors (particularly in hardcore embedded-devices'}] to topic [instamsg/client/config/clientToServer]`   
 `Published successfully.`    
-``    
+
 `Subscribing to topic [listener_topic]`    
 `Subscribed successfully.`     
-``    
+
 `SUBACK received for msg-id [3]`    
 `Time to play ping-pong with server !!!`    
-``     
+ 
 `PINGRESP received... relations are intact !!`     
 
 
@@ -282,55 +282,72 @@ On **first** instance of the particular test_device, run the main-function of **
 
 
 ##18)
-On **second** instance of the particular test_device, run the **publisher** binary as ::
-
-`./build/publisher/test_device/instamsg`
-
-and the following logs are observed in the log-interface of this second-instance ::
+On **second** instance of the particular test_device, run the main-function of **subscriber** app, and following logs should be seen ::
   
-`TCP-SOCKET UNDERLYING_MEDIUM INITIATED FOR HOST = [platform.instamsg.io], PORT = [1883].`   
-`Device-UUID :: [TEST-DEVICE:UUID:Key-2]`   
-`Connected successfully to InstaMsg-Server.`   
-`Not publishing empty-message to topic [instamsg/client/session]`   
-`Not publishing empty-message to topic [instamsg/client/metadata]`   
-`Not publishing empty-message to topic [instamsg/client/signalinfo]`   
-`Received client-id from server via PROVACK [2ebb9430-aa9d-11e4-a4c6-404014d5dd81]`  
+`Device-UUID :: [TEST-DEVICE:UUID:Key-2]`    
+`Publishing message [Test 1] to topic [listener_topic]`    
+`Published successfully.`    
+
+`Received client-id from server via PROVACK [2ebb9430-aa9d-11e4-a4c6-404014d5dd81]`    
+
+`The special-topics value :: `    
+
+`FILES_TOPIC = [instamsg/clients/2ebb9430-aa9d-11e4-a4c6-404014d5dd81/files]`   
+`REBOOT_TOPIC = [instamsg/clients/2ebb9430-aa9d-11e4-a4c6-404014d5dd81/reboot]`     
+`ENABLE_SERVER_LOGGING_TOPIC = [instamsg/clients/2ebb9430-aa9d-11e4-a4c6-404014d5dd81/enableServerLogging]`    
+`SERVER_LOGS_TOPIC = [instamsg/clients/2ebb9430-aa9d-11e4-a4c6-404014d5dd81/logs]`    
+`FILE_UPLOAD_URL = [/api/beta/clients/2ebb9430-aa9d-11e4-a4c6-404014d5dd81/files]`     
+`CONFIG_FROM_SERVER_TO_CLIENT = [instamsg/clients/2ebb9430-aa9d-11e4-a4c6-404014d5dd81/config/serverToClient]`     
 
 
-`The special-topics value :: `  
+`Connected successfully to InstaMsg-Server.`    
 
 
-`FILES_TOPIC = [instamsg/clients/2ebb9430-aa9d-11e4-a4c6-404014d5dd81/files],`  
-`REBOOT_TOPIC = [instamsg/clients/2ebb9430-aa9d-11e4-a4c6-404014d5dd81/reboot],`  
-`ENABLE_SERVER_LOGGING_TOPIC = [instamsg/clients/2ebb9430-aa9d-11e4-a4c6-404014d5dd81/enableServerLogging],`  
-`SERVER_LOGS_TOPIC = [instamsg/clients/2ebb9430-aa9d-11e4-a4c6-404014d5dd81/logs],`  
-`FILE_UPLOAD_URL = [/api/beta/clients/2ebb9430-aa9d-11e4-a4c6-404014d5dd81/files]`  
+`Not publishing empty-message to topic [instamsg/client/session]`    
+`Not publishing empty-message to topic [instamsg/client/metadata]`     
+`Not publishing empty-message to topic [instamsg/client/signalinfo]`      
+`[CONFIG] Using value [180] for key [PING_REQ_INTERVAL] of type INTEGER`    
+`Publishing message [{'key' : 'PING_REQ_INTERVAL',  'type' : '1',  'val' : '180',  'desc' : 'Keep-Alive Interval between Device and InstaMsg-Server'}] to topic [instamsg/client/config/clientToServer]`    
+`Published successfully.`    
 
-`Publishing message [Test 1] to topic [listener_topic]`  
-`Published successfully.`  
+`[CONFIG] Using value [3] for key [COMPULSORY_SOCKET_READ_AFTER_MQTT_PUBLISH_INTERVAL] of type INTEGER`    
+`Publishing message [{'key' : 'COMPULSORY_SOCKET_READ_AFTER_MQTT_PUBLISH_INTERVAL',  'type' : '1',  'val' : '3',  'desc' : 'This variable controls after how many MQTT-Publishes a compulsory socket-read is done. This prevents any socket-pverrun errors (particularly in hardcore embedded-devices'}] to topic [instamsg/client/config/clientToServer]`    
+`Published successfully.`     
 
-`PUBACK received for msg-id [4]`  
-`PUBCOMP received for msg-id [4]`  
-`Publishing message [Test 2] to topic [listener_topic]`  
-`Published successfully.`  
+`Doing out-of-order socket-read, as [3]  MQTT-Publishes have been done`    
+`PUBACK received for msg-id [1]`     
+`Time to play ping-pong with server !!!`     
 
-`PUBACK received for msg-id [5]`  
-`PUBCOMP received for msg-id [5]`  
-`Publishing message [Test 3] to topic [listener_topic]`  
-`Published successfully.`  
+`Publishing message [Test 2] to topic [listener_topic]`     
+`Published successfully.`     
 
-`PUBACK received for msg-id [6]`  
-`PUBCOMP received for msg-id [6]`  
-`Publishing message [Test 4] to topic [listener_topic]`  
-`Published successfully.`  
+`PINGRESP received... relations are intact !!`     
 
-`PUBACK received for msg-id [7]`  
-`PUBCOMP received for msg-id [7]`  
-`Publishing message [Test 5] to topic [listener_topic]`  
-`Published successfully.`  
+`PUBACK received for msg-id [4]`     
+`PUBCOMP received for msg-id [4]`     
+`No pub/sub response received for msgid [1], removing..`     
+`Publishing message [Test 3] to topic [listener_topic]`      
+`Published successfully.`     
 
-`PUBACK received for msg-id [8]`  
-`PUBCOMP received for msg-id [8]` 
+`PUBACK received for msg-id [5]`     
+`PUBCOMP received for msg-id [5]`      
+`Publishing message [Test 4] to topic [listener_topic]`     
+`Published successfully.`     
+
+`Doing out-of-order socket-read, as [3]  MQTT-Publishes have been done`   
+`PUBACK received for msg-id [6]`    
+`PUBCOMP received for msg-id [6]`    
+`Publishing message [Test 5] to topic [listener_topic]`    
+`Published successfully.`     
+
+`PUBACK received for msg-id [7]`    
+`PUBCOMP received for msg-id [7]`    
+`Publishing message [Test 6] to topic [listener_topic]`    
+`Published successfully.`    
+
+`PUBACK received for msg-id [8]`    
+`PUBCOMP received for msg-id [8]`   
+
 
 ##19)
 Finally, back to **first** instance running the **subscriber**, we observe that the messages published from **publisher** are received on **subscriber** ::
@@ -355,7 +372,7 @@ Note that following intermediate-logs like
 
 #Conclusion
 
-We have successfully deployed binaries (**publisher** on Instance-1 of test_device, and **subscriber** on Instance-2 of test_device), by simply implementing the following interfaces
+We have successfully deployed binaries (**subscriber** on Instance-1 of test_device, and **publisher** on Instance-2 of testDevice), by simply implementing the following interfaces
 
 * Logging-Interface
 * Timing-Interface
@@ -367,14 +384,14 @@ We have successfully deployed binaries (**publisher** on Instance-1 of test_devi
 ### Config-APIs
 
 These APIs are required, if we wish to control certain configurations from the InstaMsg-Server.    
-Following methods need to be implemented in **device/test_device/instamsg/device_config.c**, for the configurations to be "editable from server"
+Following methods need to be implemented in **device/testDevice/instamsg/DeviceConfig.java**, for the configurations to be "editable from server"
 
-`void init_config()`    
-`int get_config_value_from_persistent_storage(const char *key, char *buffer, int maxBufferLength)`      
-`int save_config_value_on_persistent_storage(const char *key, const char *value)`     
-`int delete_config_value_from_persistent_storage(const char *key)`    
+`public void initConfig()`    
+`public String getConfigValueFromPersistentStorage(String key)`      
+`public InstaMsg.ReturnCode saveConfigValueOnPersistentStorage(String key, String json)`     
+`public InstaMsg.ReturnCode deleteConfigValueFromPersistentStorage(String key)`    
 
-Please refer **device/linux_desktop/instamsg/device_config.c** for example-implementations.
+Please refer **device/linux/instamsg/DeviceConfig.java** for example-implementations.
 
 #User-APIs
 
