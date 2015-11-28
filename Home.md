@@ -13,17 +13,6 @@ Thereafter, the same InstaMsg-Kernel code would be usable by any app.
 
 In other words, after we have successfully completed the above "Hello World" device-communication-scenario, none of the other apps need to worry about implementing the device-specific InstaMsg-Kernel code.
 
-In general, if we wish to build a binary for application titled **app** for a device titled **device**, simple following command needs to be run
-
-`./build_binary.sh app device`
-
-There is a many-to-many correspondence between **app** and **device**.
-That is,
-
-* An **app** once written can be made to run on any **device**.
-* Once the **device** specific InstaMsg-Kernel code is written, it can run any business-logic of any **app**
-
-So, in the process of porting our "Hello World", we are completing the **device** part (for the device in hand) of the apps-devices ecosystem.
 
 # Overview of the code-architecture
 
@@ -38,9 +27,9 @@ Every application-code is divided into two categories ::
     * **Logging functiality**, that helps us track what the binary is doing :)     
     * **Timing functionality** (mainly providing a minimal delay-method)
 
-    As is obvious, above functionalities are very device-specific, and thus (obviously) there can be no one code for the above interfaces that runs on all devices.
+    Above is required, because as per [Embedded-Java-Wikipedia](https://en.wikipedia.org/wiki/Embedded_Java#Embedded_Device_Configuration_API_from_E-S-R_consortium), only a particular set of packages are guaranteed to be present on every device.
 
-    For example, some devices might have a SIM-card-based-GPRS-interface to connect to Internet, while some might have a vanilla wifi-module embedded on the SOC.    
+    Also, some devices might have a SIM-card-based-GPRS-interface to connect to Internet, while some might have a vanilla wifi-module embedded on the SOC.    
 
     Some devices might possess a full-fledged file-system built-in, while some might only possess the luxury of a UART-based-serial-logger.     
 
@@ -48,7 +37,6 @@ Every application-code is divided into two categories ::
 
 So, all in all, in the process of porting, we will be concerned in implementing the **Device-Specific** code for the device in hand.  
  
-Ultimately, a single-binary would be built, by compiling-and-linking the code of both the **Common** and **Device-Specific** sections together.
 
 
 ### Important things to know
