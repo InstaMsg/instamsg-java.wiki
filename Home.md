@@ -41,15 +41,14 @@ So, all in all, in the process of porting, we will be concerned in implementing 
 
 ### Important things to know
 
-* **Common** code is **100% bare-metal C**.
+* **Common** code is **mostly primitive, with only java.io and java.lang packages being required as part of runtime**.
 
- This means that this section of code is compilable on any device with a bare-metal-C compiler, and does not require any fancy OS-libraries.
+Again, as per [Embedded-Java-Wikipedia](https://en.wikipedia.org/wiki/Embedded_Java#Embedded_Device_Configuration_API_from_E-S-R_consortium), the device is expected to contain java.io and java.lang as part of runtime. If not, please contact SenseGrow Inc.
 
- This inherently means that above code is compilable on ***any*** C-compiler (since every C-compiler, however small or advanced, has to support bare-metal-C rules).
 
 * **Common** code is **100% Single-Threaded Code**. 
 
- This is in keeping with the mantra of sticking to bare-metal-C (because multi-threading libraries are very device-specific, with some devices not having the luxury of multi-threading at all).
+ This is in keeping with the mantra of sticking to bare-metal code (because multi-threading libraries are very device-specific, with some devices not having the luxury of multi-threading at all).
 
 * **Device-Specific** code-implementors are free to choose whatever libraries they desire.
 
