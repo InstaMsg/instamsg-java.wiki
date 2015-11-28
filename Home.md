@@ -416,5 +416,12 @@ The details of this callbacks-APIs are detailed at ::
 * [Callbacks-Explanation-2 (extension of previous callback)](https://github.com/InstaMsg/instamsg-java/blob/master/common/instamsg/driver/InitialCallbacks.java)
 * [POJO (as a book-keeper required for One-To-One communication)](https://github.com/InstaMsg/instamsg-java/blob/master/common/instamsg/driver/OneToOneResult.java#L24)
 
+Kindly view following sample applications bundled with InstaMsg.
+In particular, these applications work best in pairs ::
+
+* [Publisher](https://github.com/InstaMsg/instamsg-java/blob/master/common/apps/publisher/Main.java) and [Subscriber](https://github.com/InstaMsg/instamsg-java/blob/master/common/apps/subscriber/Main.java)
+
+* [One-To-One Initiator](https://github.com/InstaMsg/instamsg-java/blob/master/common/apps/oneToOneInitiator/Main.java) and [Listener](https://github.com/InstaMsg/instamsg-java/blob/master/common/apps/subscriber/Main.java)
+
 
 
