@@ -175,35 +175,24 @@ Let's say, after provisioning, following client-ids are returned ::
 * Instance-1 ==> d0f52040-a890-11e4-bf6e-404014d5dd81
 * Instance-2 ==> 2ebb9430-aa9d-11e4-a4c6-404014d5dd81
 
-##10)
-Re-compile the binaries, as per step 4).
-
 
 ##11)
-Now with logger- and timer-interfaces implemented, run the "subscriber" binary as ::
-
-`./build/subscriber/test_device/instamsg`  
+Now with logger- and timer-interfaces implemented, run the main-function of "subscriber" app.
 
 It gives failure logs as below ::
 
-`Device-UUID :: [TEST-DEVICE:UUID:Key-1]`  
-`Socket not available at physical layer .. so nothing can be read from socket.`  
-`COMPLETE [TCP-SOCKET] STRUCTURE, INCLUDING THE UNDERLYING MEDIUM CLEANED FOR HOST = [platform.instamsg.io], PORT = [1883].`  
-`Device-UUID :: [TEST-DEVICE:UUID:Key-1]`  
-`Socket not available at physical layer .. so nothing can be read from socket.`  
-`COMPLETE [TCP-SOCKET] STRUCTURE, INCLUDING THE UNDERLYING MEDIUM CLEANED FOR HOST = [platform.instamsg.io], PORT = [1883].`  
-`Device-UUID :: [TEST-DEVICE:UUID:Key-1]`  
-`Socket not available at physical layer .. so nothing can be read from socket.`  
-`COMPLETE [TCP-SOCKET] STRUCTURE, INCLUDING THE UNDERLYING MEDIUM CLEANED FOR HOST = [platform.instamsg.io], PORT = [1883].`  
-`Device-UUID :: [TEST-DEVICE:UUID:Key-1]`  
-`Socket not available at physical layer .. so nothing can be read from socket.`  
-`COMPLETE [TCP-SOCKET] STRUCTURE, INCLUDING THE UNDERLYING MEDIUM CLEANED FOR HOST = [platform.instamsg.io], PORT = [1883].`  
-`Device-UUID :: [TEST-DEVICE:UUID:Key-1]`  
-`Socket not available at physical layer .. so nothing can be read from socket.`  
-`COMPLETE [TCP-SOCKET] STRUCTURE, INCLUDING THE UNDERLYING MEDIUM CLEANED FOR HOST = [platform.instamsg.io], PORT = [1883].`  
-`Device-UUID :: [TEST-DEVICE:UUID:Key-1]`  
-`Socket not available at physical layer .. so nothing can be read from socket.`  
-`COMPLETE [TCP-SOCKET] STRUCTURE, INCLUDING THE UNDERLYING MEDIUM CLEANED FOR HOST = [platform.instamsg.io], PORT = [1883].`
+`Device-UUID :: [TEST-DEVICE:UUID:Key-1]`    
+`Socket not available at physical layer .. so nothing can be read from socket.`   
+`CLEARING INSTAMSG !!!!`     
+`COMPLETE [TCP-SOCKET] STRUCTURE, INCLUDING THE UNDERLYING MEDIUM CLEANED FOR HOST = [platform.instamsg.io], PORT = [1883].`    
+`Device-UUID :: [TEST-DEVICE:UUID:Key-1]`     
+`Socket not available at physical layer .. so nothing can be read from socket.`     
+`CLEARING INSTAMSG !!!!`      
+`COMPLETE [TCP-SOCKET] STRUCTURE, INCLUDING THE UNDERLYING MEDIUM CLEANED FOR HOST = [platform.instamsg.io], PORT = [1883].`     
+`Device-UUID :: [TEST-DEVICE:UUID:Key-1]`    
+`Socket not available at physical layer .. so nothing can be read from socket.`    
+`CLEARING INSTAMSG !!!!`     
+`COMPLETE [TCP-SOCKET] STRUCTURE, INCLUDING THE UNDERLYING MEDIUM CLEANED FOR HOST = [platform.instamsg.io], PORT = [1883].`   
 
 
 ##12)
