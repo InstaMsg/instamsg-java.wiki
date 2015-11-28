@@ -196,82 +196,46 @@ It gives failure logs as below ::
 
 
 ##12)
-Kill the "subscriber" binary, and similarly  run the "publisher" binary, as
+Similarly, running the main-function of "publisher" app gives ::
 
-`./build/publisher/test_device/instamsg`
-
-Following logs are obtained ::
-
-`Device-UUID :: [TEST-DEVICE:UUID:Key-2]`     
-`Socket not available at physical layer .. so nothing can be read from socket.`      
-`Publishing message [Test 1] to topic [listener_topic]`      
-`Socket not available at physical layer .. so packet cannot be sent to server.`     
-`Publishing failed, error-code = [-1]`       
-
-`COMPLETE [TCP-SOCKET] STRUCTURE, INCLUDING THE UNDERLYING MEDIUM CLEANED FOR HOST = [platform.instamsg.io], PORT = [1883].`      
-`Device-UUID :: [TEST-DEVICE:UUID:Key-2]`      
-`Socket not available at physical layer .. so nothing can be read from socket.`     
-`No result obtained for msgId [1] in the specified period`     
-
-`Publishing message [Test 2] to topic [listener_topic]`     
-`Socket not available at physical layer .. so packet cannot be sent to server.`    
-`Publishing failed, error-code = [-1]`    
-
-`COMPLETE [TCP-SOCKET] STRUCTURE, INCLUDING THE UNDERLYING MEDIUM CLEANED FOR HOST = [platform.instamsg.io], PORT = [1883].`   
-`Device-UUID :: [ATOLL:IMEI:353173063467219]`    
+`Device-UUID :: [TEST-DEVICE:UUID:Key-2]`    
 `Socket not available at physical layer .. so nothing can be read from socket.`   
-`No result obtained for msgId [2] in the specified period`   
-
-`Publishing message [Test 3] to topic [listener_topic]`       
-`Socket not available at physical layer .. so packet cannot be sent to server.`    
-`Publishing failed, error-code = [-1]`    
-
-`COMPLETE [TCP-SOCKET] STRUCTURE, INCLUDING THE UNDERLYING MEDIUM CLEANED FOR HOST = [platform.instamsg.io], PORT = [1883].`      
-`Device-UUID :: [TEST-DEVICE:UUID:Key-2]`        
+`CLEARING INSTAMSG !!!!`     
+`COMPLETE [TCP-SOCKET] STRUCTURE, INCLUDING THE UNDERLYING MEDIUM CLEANED FOR HOST = [platform.instamsg.io], PORT = [1883].`    
+`Device-UUID :: [TEST-DEVICE:UUID:Key-2]`     
+`Socket not available at physical layer .. so nothing can be read from socket.`     
+`CLEARING INSTAMSG !!!!`      
+`COMPLETE [TCP-SOCKET] STRUCTURE, INCLUDING THE UNDERLYING MEDIUM CLEANED FOR HOST = [platform.instamsg.io], PORT = [1883].`     
+`Device-UUID :: [TEST-DEVICE:UUID:Key-2]`    
 `Socket not available at physical layer .. so nothing can be read from socket.`    
-`No result obtained for msgId [3] in the specified period`    
-
-
+`CLEARING INSTAMSG !!!!`     
+`COMPLETE [TCP-SOCKET] STRUCTURE, INCLUDING THE UNDERLYING MEDIUM CLEANED FOR HOST = [platform.instamsg.io], PORT = [1883].`   
 
 ##13)
-As is evident in steps 10) and 11), there is no connectivity, hence none of the binaries are able to connect to InstaMsg-Server. So, we would need to implement the following methods in **device/test_device/instamsg/device_socket.c**
+As is evident in steps 11) and 12), there is no connectivity, hence none of the binaries are able to connect to InstaMsg-Server. So, we would need to implement the following methods in **device/testDevice/instamsg/DeviceSocket.java**
 
-* `void connect_underlying_socket_medium_try_once(Socket* socket)`  
-* `int socket_read(Socket* socket, unsigned char* buffer, int len, unsigned char guaranteed)`  
-* `int socket_write(Socket* socket, unsigned char* buffer, int len)`    
-* `void release_underlying_socket_medium_guaranteed(Socket* socket)`  
+* `public void connectUnderlyingSocketMediumTryOnce()`  
+* `public InstaMsg.ReturnCode socketRead(byte[] buffer, int len, boolean guaranteed)`  
+* `public InstaMsg.ReturnCode socketWrite(byte[] buffer, int len)`    
+* `public void releaseUnderlyingSocketMediumGuaranteed()`  
 
-Please refer **device/linux_desktop/instamsg/device_socket.h** and **device/linux_desktop/instamsg/device_socket.c** for example-implementations.
+Please refer **device/linux/instamsg/DeviceSocket.java** for example-implementations.
 
 #14)
-If the implementation in 12) is secure, uncomment the following in **device/test_device/instamsg/Makefile**
+If the implementation in 13) is secure, change the line in **common/instamsg/driver/InstaMsg.java**,
 
-`# Uncomment the following, if the socket-implementation provided `  
-`# by the device is secured.`  
-`#`  
-`#IS_SSL="Y"`
+`public static final boolean SSL_SOCKET     =   false;`   
+
+to
+
+`public static final boolean SSL_SOCKET     =   true;`  
 
 ##15) (Only applicable for GSM-devices)
 
-For GSM devices, additional following things need to be done ::
+For GSM devices, additional method needs to be implemented in **device/testDevice/instamsg/DeviceSocket.java** ::
 
-Implement the following method in **device/test_device/instamsg/device_socket.c**
+`public String getLatestSmsContainingSubstring(String substring)`
 
-`void get_latest_sms_containing_substring(Socket *socket, char *buffer, const char *substring)`
-
-Uncomment the following in **device/test_device/instamsg/Makefile**
-
-`# Uncomment the following, if device is a GSM-device.`  
-`# Uncommenting this, causes the device to wait for a SMS`  
-`# from the InstaMsg-server, containing the following params ::`  
-`#`  
-`#       APN`  
-`#       APN-Username`  
-`#       APN-Password`  
-`#`  
-`# Above parameters are required to make a connection to the Mobile-APN.`  
-`#`  
-`#IS_GSM_DEVICE="Y"`
 
 ##16)
 Re-compile the binaries, as per step 4).
