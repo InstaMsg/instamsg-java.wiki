@@ -94,9 +94,9 @@ to
 ##5) 
 Add the following in **common/instamsg/driver/ModulesProviderFactory.java**
 
-`		else if(device.equals("testDevice")){
-			return new device.testDevice.instamsg.ModulesProvider();
-		}  `
+`else if(device.equals("testDevice")){     
+	return new device.testDevice.instamsg.ModulesProvider();    
+}`   
 
 ##6) (Only applicable for GSM-devices)  
 In **common/instamsg/driver/InstaMsg.java**, change the line
