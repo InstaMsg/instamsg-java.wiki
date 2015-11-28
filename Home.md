@@ -91,7 +91,14 @@ to
 
 `public static final String DEVICE_NAME     =   "testDevice";` 
 
-##5) (Only applicable for GSM-devices)  
+##5) 
+Add the following in **common/instamsg/driver/ModulesProviderFactory.java**
+
+`		else if(device.equals("testDevice")){
+			return new device.testDevice.instamsg.ModulesProvider();
+		}  `
+
+##6) (Only applicable for GSM-devices)  
 In **common/instamsg/driver/InstaMsg.java**, change the line
 
 `public static final boolean GSM_DEVICE     =   false;`   
@@ -100,7 +107,7 @@ to
 
 `public static final boolean GSM_DEVICE     =   true;`  
 
-##6)  
+##7)  
 Now, before we can run anything, we need a "logger", by which we can track what the binary is doing.
 
 (Unfortunately), this section is in **Device-Specific** section, and the device will have to implement the logging interface.
@@ -112,39 +119,8 @@ So, following methods need to be implemented in **device/testDevice/instamsg/Dev
 `public void releaseLogger()`    
 
 Please see **device/linux/instamsg/DeviceLogger.java** for example-implementations.
-Two options exist ::
 
-####File-System-Based Logger
-
-If device chooses to use this, then the device must do the following three sub-steps ::
-
-a)   
-Implement (at a minimum) the following three methods in **device/test_device/instamsg/device_file_system.c**
-
-* `void connect_underlying_file_system_medium_guaranteed(FileSystem* fs)`  
-* `int file_system_write(FileSystem *fs, unsigned char* buffer, int len)` 
-* `void release_underlying_file_system_medium_guaranteed(FileSystem* fs)` 
-
-Please refer **device/linux_desktop/instamsg/device_file_system.c** and **device/linux_desktop/instamsg/device_file_system.h** for implementation-example of the above 3 methods.
-
-b)  
-Uncomment the following in **device/test_device/instamsg/Makefile**
-
-`# Uncomment the following, if device provides File-System-Implementation.`  
-`#`  
-`#FS_COMMUNICATION_IMPL="Y"`
-
-c)  
-From now on, remember that **/home/sensegrow/instamsg.log** is the log-file :)
-
-
-####Serial Logger
-
-If device chooses to use this, then the device must implement the following three methods in **device/test_device/instamsg/device_serial_logger.c**
-
-* `void init_serial_logger()`  
-* `int serial_logger_write(unsigned char* buffer, int len)`  
-* `void release_serial_logger()` 
+ 
 
 ##7)
 Also, the following methods need to be implemented in **device/test_device/instamsg/device_time.c**, else the binaries will crash due to not-available timer-functions.
