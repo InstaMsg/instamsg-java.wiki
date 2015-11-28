@@ -58,6 +58,8 @@ So, all in all, in the process of porting, we will be concerned in implementing 
 
 # Steps
 
+
+
 ##1)
 Clone the repository
 
@@ -67,10 +69,14 @@ Clone the repository
 This code is an eclipse-project, so it may be imported into eclipse.
 Anyhow, any other IDE, or even command-line will work perfect too.
 
+
+
 ##2)
 Create a folder for the new-device, in which the **Device-Specific** code will be implemented.  
 
 `cp -r device/stub/ device/testDevice`
+
+
 
 ##3)
 Correct the package-names at the top (if required) on each file present in **device/testDevice**.     
@@ -82,6 +88,8 @@ to
 
 `package device.testDevice.instamsg;`  
 
+
+
 ##4)
 In **common/instamsg/driver/InstaMsg.java**, change the line
 
@@ -91,12 +99,16 @@ to
 
 `public static final String DEVICE_NAME     =   "testDevice";` 
 
+
+
 ##5) 
 Add the following in **common/instamsg/driver/ModulesProviderFactory.java**
 
 `else if(device.equals("testDevice")){     
 	return new device.testDevice.instamsg.ModulesProvider();    
 }`   
+
+
 
 ##6) (Only applicable for GSM-devices)  
 In **common/instamsg/driver/InstaMsg.java**, change the line
@@ -106,6 +118,9 @@ In **common/instamsg/driver/InstaMsg.java**, change the line
 to
 
 `public static final boolean GSM_DEVICE     =   true;`  
+
+
+
 
 ##7)  
 Now, before we can run anything, we need a "logger", by which we can track what the binary is doing.
@@ -123,23 +138,23 @@ Please see **device/linux/instamsg/DeviceLogger.java** for example-implementatio
  
 
 ##7)
-Also, the following methods need to be implemented in **device/test_device/instamsg/device_time.c**, else the binaries will crash due to not-available timer-functions.
+Also, the following methods need to be implemented in **device/testDevice/instamsg/DeviceTime.java**, else there will be hangs/NLPs ::
 
-* `void init_global_timer()`  
-* `unsigned long getMinimumDelayPossibleInMicroSeconds()`  
-* `void minimumDelay()`  
-* `unsigned long getCurrentTick()`
+* `public void initGlobalTimer()`  
+* `public long getMinimumDelayPossibleInMicroSeconds()`  
+* `public void minimumDelay()`  
+* `public long getCurrentTick()`
 
-Please refer **device/linux_desktop/instamsg/device_time.c** for example-implementations.
+Please refer **device/linux/instamsg/DeviceTime.java** for example-implementations.
 
 ##8)
-Lastly, implement the following method in **device/test_device/instamsg/device_misc.c**
+Lastly, implement the following method in **device/testDevice/instamsg/DeviceMisc.java**
 
-`void get_device_uuid(char *buffer, int maxbufferlength)`  
+`public String getDeviceUuid()`  
 
-**The above method must fill in a truly-universally-unique-value for each device in "buffer".**
+**The above method must return a truly-universally-unique-value for each device.**
 
-Let's say, above method provides the following values for our two instances of test_device ::
+Let's say, above method provides the following values for our two instances of testDevice ::
 
 * Instance-1 ==> TEST-DEVICE:UUID:Key-1
 * Instance-2 ==> TEST-DEVICE:UUID:Key-2
