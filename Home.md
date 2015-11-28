@@ -73,14 +73,23 @@ Create a folder for the new-device, in which the **Device-Specific** code will b
 `cp -r device/stub/ device/testDevice`
 
 ##3)
-Correct the package-names at the top (if required) on each file present in **device/testDevice**.
+Correct the package-names at the top (if required) on each file present in **device/testDevice**.     
 In particular, the top-line will be needed to be changed from 
 
 `package device.stub.instamsg;`   
 
 to
 
-`package device.testDevice.instamsg;`   
+`package device.testDevice.instamsg;`  
+
+##4)
+In **common/instamsg/driver/InstaMsg.java**, change the line
+
+`public static final String DEVICE_NAME     =   "";`   
+
+to
+
+`public static final String DEVICE_NAME     =   "testDevice";`   
 
 ##3)  
 Open the file
