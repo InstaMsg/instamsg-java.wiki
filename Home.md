@@ -130,7 +130,7 @@ Now, before we can run anything, we need a "logger", by which we can track what 
 So, following methods need to be implemented in **device/testDevice/instamsg/DeviceLogger.java**
 
 `public void initLogger()`    
-`public InstaMsg.ReturnCode loggerWrite(byte[] buffer, int len)`    
+`public ReturnCode loggerWrite(byte[] buffer, int len)`    
 `public void releaseLogger()`    
 
 Please see **device/linux/instamsg/DeviceLogger.java** for example-implementations.
@@ -215,8 +215,8 @@ Similarly, running the main-function of "publisher" app gives ::
 As is evident in steps 11) and 12), there is no connectivity, hence none of the binaries are able to connect to InstaMsg-Server. So, we would need to implement the following methods in **device/testDevice/instamsg/DeviceSocket.java**
 
 * `public void connectUnderlyingSocketMediumTryOnce()`  
-* `public InstaMsg.ReturnCode socketRead(byte[] buffer, int len, boolean guaranteed)`  
-* `public InstaMsg.ReturnCode socketWrite(byte[] buffer, int len)`    
+* `public ReturnCode socketRead(byte[] buffer, int len, boolean guaranteed)`  
+* `public ReturnCode socketWrite(byte[] buffer, int len)`    
 * `public void releaseUnderlyingSocketMediumGuaranteed()`  
 
 Please refer **device/linux/instamsg/DeviceSocket.java** for example-implementations.
@@ -388,8 +388,8 @@ Following methods need to be implemented in **device/testDevice/instamsg/DeviceC
 
 `public void initConfig()`    
 `public String getConfigValueFromPersistentStorage(String key)`      
-`public InstaMsg.ReturnCode saveConfigValueOnPersistentStorage(String key, String json)`     
-`public InstaMsg.ReturnCode deleteConfigValueFromPersistentStorage(String key)`    
+`public ReturnCode saveConfigValueOnPersistentStorage(String key, String json)`     
+`public ReturnCode deleteConfigValueFromPersistentStorage(String key)`    
 
 Please refer **device/linux/instamsg/DeviceConfig.java** for example-implementations.
 
