@@ -420,7 +420,6 @@ Kindly view following sample applications bundled with InstaMsg.
 In particular, these applications work best in pairs ::
 
 * [Publisher](https://github.com/InstaMsg/instamsg-java/blob/master/common/apps/publisher/Main.java) and [Subscriber](https://github.com/InstaMsg/instamsg-java/blob/master/common/apps/subscriber/Main.java)
-
 * [One-To-One Initiator](https://github.com/InstaMsg/instamsg-java/blob/master/common/apps/oneToOneInitiator/Main.java) and [Listener](https://github.com/InstaMsg/instamsg-java/blob/master/common/apps/subscriber/Main.java)
 
 
