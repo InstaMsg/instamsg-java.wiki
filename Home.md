@@ -41,9 +41,9 @@ So, all in all, in the process of porting, we will be concerned in implementing 
 
 ### Important things to know
 
-* **Common** code is **mostly primitive, with only java.io and java.lang packages being required as part of runtime**.
+* **Common** code is **mostly primitive, with only java.io and java.lang packages being required as part of runtime**.   
 
-Again, as per [Embedded-Java-Wikipedia](https://en.wikipedia.org/wiki/Embedded_Java#Embedded_Device_Configuration_API_from_E-S-R_consortium), the device is expected to contain java.io and java.lang as part of runtime. If not, please contact SenseGrow Inc.
+ Again, as per [Embedded-Java-Wikipedia](https://en.wikipedia.org/wiki/Embedded_Java#Embedded_Device_Configuration_API_from_E-S-R_consortium), the device is expected to contain java.io and java.lang as part of runtime. If not, please contact SenseGrow Inc.
 
 
 * **Common** code is **100% Single-Threaded Code**. 
