@@ -238,7 +238,7 @@ For GSM devices, additional method needs to be implemented in **device/testDevic
 
 
 ##16)
-On **first** instance of the particular test_device, run the main-function of **subscriber** app, and following logs should be seen ::
+On **first** instance of the particular testDevice, run the main-function of **subscriber** app, and following logs should be seen ::
 
 
 `TCP-SOCKET UNDERLYING_MEDIUM INITIATED FOR HOST = [platform.instamsg.io], PORT = [1883].`    
@@ -282,7 +282,7 @@ On **first** instance of the particular test_device, run the main-function of **
 
 
 ##17)
-On **second** instance of the particular test_device, run the main-function of **subscriber** app, and following logs should be seen ::
+On **second** instance of the particular testDevice, run the main-function of **subscriber** app, and following logs should be seen ::
   
 `Device-UUID :: [TEST-DEVICE:UUID:Key-2]`    
 `Publishing message [Test 1] to topic [listener_topic]`    
@@ -372,7 +372,7 @@ Note that following intermediate-logs like
 
 #Conclusion
 
-We have successfully deployed binaries (**subscriber** on Instance-1 of test_device, and **publisher** on Instance-2 of testDevice), by simply implementing the following interfaces
+We have successfully deployed binaries (**subscriber** on Instance-1 of testDevice, and **publisher** on Instance-2 of testDevice), by simply implementing the following interfaces
 
 * Logging-Interface
 * Timing-Interface
