@@ -402,3 +402,19 @@ Please refer **device/linux/instamsg/DeviceConfig.java** for example-implementat
 * [Config-APIs](https://github.com/InstaMsg/instamsg-java/blob/master/common/instamsg/driver/ConfigAPIs.java)  
 Please note for this to work, the [kernel-config-APIs](https://github.com/InstaMsg/instamsg-java/wiki#config-apis) must be implemented first (just one-time-process, as with every other InstaMsg-Kernel-API).
 
+
+#Writing new-application
+
+With the InstaMsg-Kernal APIs implemented as part of the above publisher/subscriber binary, new application can be simply written by calling the following method ::
+
+`public static void start(InitialCallbacks callbacks, int businessLogicInterval)`   
+
+where **callbacks** is an implementation of **common/instamsg/driver/InitialCallbacks.java**.
+The details of this callbacks-APIs are detailed at ::
+
+* [Callbacks-Explanation-1](https://github.com/InstaMsg/instamsg-java/blob/master/common/instamsg/driver/OneToOneHandler.java) 
+* [Callbacks-Explanation-2 (extension of previous callback)](https://github.com/InstaMsg/instamsg-java/blob/master/common/instamsg/driver/InitialCallbacks.java)
+* [POJO (as a book-keeper required for One-To-One communication)](https://github.com/InstaMsg/instamsg-java/blob/master/common/instamsg/driver/OneToOneResult.java#L24)
+
+
+
