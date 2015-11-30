@@ -282,7 +282,7 @@ On **first** instance of the particular testDevice, run the main-function of **s
 
 
 ##17)
-On **second** instance of the particular testDevice, run the main-function of **subscriber** app, and following logs should be seen ::
+On **second** instance of the particular testDevice, run the main-function of **publisher** app, and following logs should be seen ::
   
 `Device-UUID :: [TEST-DEVICE:UUID:Key-2]`    
 `Publishing message [Test 1] to topic [listener_topic]`    
