@@ -8,6 +8,9 @@ In particular, this page lists down the steps to port following two apps ::
 * **publisher**, which publishes MQTT-messages on a topic.
 * **subscriber**, which subscribes on the same topic, and receives the messages whenever **publisher** publishes MQTT-messages on that topic.
 
+Following is the flowchart-schematic of the message-flow we intend to setup, after our new-device is integrated ::      
+[New Device Pairing With InstaMsg Server](https://docs.google.com/drawings/d/1Ehwksk9mFYBh5DIeLU3mWNY3z6SZ2JpSqkIOtwilXsA/edit?usp=sharing)
+
 During the process of porting the above, the InstaMsg-Kernel would be prepared.
 Thereafter, the same InstaMsg-Kernel code would be usable by any app. 
 
