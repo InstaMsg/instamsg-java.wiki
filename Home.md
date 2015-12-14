@@ -8,8 +8,7 @@ In particular, this page lists down the steps to port following two apps ::
 * **publisher**, which publishes MQTT-messages on a topic.
 * **subscriber**, which subscribes on the same topic, and receives the messages whenever **publisher** publishes MQTT-messages on that topic.
 
-Following is the flowchart-schematic of the message-flow we intend to setup, after our new-device is integrated ::      
-[New Device Pairing With InstaMsg Server](https://docs.google.com/drawings/d/1Ehwksk9mFYBh5DIeLU3mWNY3z6SZ2JpSqkIOtwilXsA/edit?usp=sharing)
+Following is the flowchart-schematic of the message-flow we intend to setup, after our new-device is integrated :<br/><br/>![](https://6a7cffd1a302fb797d37-6602ad2a572248d2c09bffcd69af7d78.ssl.cf2.rackcdn.com/InstaMsg-Hello-World%20Communication.jpg)
 
 During the process of porting the above, the InstaMsg-Kernel would be prepared.
 Thereafter, the same InstaMsg-Kernel code would be usable by any app. 
@@ -424,6 +423,5 @@ In particular, these applications work best in pairs ::
 
 * [Publisher](https://github.com/InstaMsg/instamsg-java/blob/master/common/apps/publisher/Main.java) and [Subscriber](https://github.com/InstaMsg/instamsg-java/blob/master/common/apps/subscriber/Main.java)
 * [One-To-One Initiator](https://github.com/InstaMsg/instamsg-java/blob/master/common/apps/oneToOneInitiator/Main.java) and [Listener](https://github.com/InstaMsg/instamsg-java/blob/master/common/apps/subscriber/Main.java)
-
 
 
