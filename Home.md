@@ -149,7 +149,18 @@ Also, the following methods need to be implemented in **device/testDevice/instam
 
 Please refer **device/linux/instamsg/DeviceTime.java** for example-implementations.
 
+
 ##9)
+Also, the following methods need to be implemented in **device/testDevice/instamsg/DeviceConfig.java**. This is required because the device needs to store certain secret-information, for it to enable to connect to the InstaMsg-Server.
+
+* `public void initConfig()`  
+* `public String getConfigValueFromPersistentStorage(String key)`  
+* `public ReturnCode saveConfigValueOnPersistentStorage(String key, String json)`  
+* `public ReturnCode deleteConfigValueFromPersistentStorage(String key)`
+
+Please refer **device/linux/instamsg/DeviceConfig.java** for example-implementations.
+
+##10)
 Lastly, implement the following method in **device/testDevice/instamsg/DeviceMisc.java**
 
 `public String getDeviceUuid()`  
@@ -161,7 +172,7 @@ Let's say, above method provides the following values for our two instances of t
 * Instance-1 ==> TEST-DEVICE:UUID:Key-1
 * Instance-2 ==> TEST-DEVICE:UUID:Key-2
 
-##10)
+##11)
 
 Provision the above two devices, using the corresponding value returned from step-9 as the **provisioning-id**. Please refer the following link for provisioning-details ::
 
@@ -178,7 +189,7 @@ Let's say, after provisioning, following client-ids are returned ::
 * Instance-2 ==> 2ebb9430-aa9d-11e4-a4c6-404014d5dd81
 
 
-##11)
+##12)
 Now with logger- and timer-interfaces implemented, run the main-function of "subscriber" app.
 
 It gives failure logs as below ::
@@ -197,7 +208,7 @@ It gives failure logs as below ::
 `COMPLETE [TCP-SOCKET] STRUCTURE, INCLUDING THE UNDERLYING MEDIUM CLEANED FOR HOST = [platform.instamsg.io], PORT = [1883].`   
 
 
-##12)
+##13)
 Similarly, running the main-function of "publisher" app gives ::
 
 `Device-UUID :: [TEST-DEVICE:UUID:Key-2]`    
@@ -213,7 +224,7 @@ Similarly, running the main-function of "publisher" app gives ::
 `CLEARING INSTAMSG !!!!`     
 `COMPLETE [TCP-SOCKET] STRUCTURE, INCLUDING THE UNDERLYING MEDIUM CLEANED FOR HOST = [platform.instamsg.io], PORT = [1883].`   
 
-##13)
+##14)
 As is evident in steps 11) and 12), there is no connectivity, hence none of the binaries are able to connect to InstaMsg-Server. So, we would need to implement the following methods in **device/testDevice/instamsg/DeviceSocket.java**
 
 * `public void connectUnderlyingSocketMediumTryOnce()`  
@@ -223,8 +234,8 @@ As is evident in steps 11) and 12), there is no connectivity, hence none of the 
 
 Please refer **device/linux/instamsg/DeviceSocket.java** for example-implementations.
 
-#14)
-If the implementation in 13) is secure, change the line in **config/DeviceConstants.java**,
+#15)
+If the implementation in 14) is secure, change the line in **config/DeviceConstants.java**,
 
 `public static final boolean SSL_SOCKET     =   false;`   
 
@@ -232,14 +243,14 @@ to
 
 `public static final boolean SSL_SOCKET     =   true;`  
 
-##15) (Only applicable for GSM-devices)
+##16) (Only applicable for GSM-devices)
 
 For GSM devices, additional method needs to be implemented in **device/testDevice/instamsg/DeviceSocket.java** ::
 
 `public String getLatestSmsContainingSubstring(String substring)`
 
 
-##16)
+##17)
 On **first** instance of the particular testDevice, run the main-function of **subscriber** app, and following logs should be seen ::
 
 
@@ -283,7 +294,7 @@ On **first** instance of the particular testDevice, run the main-function of **s
 **As is seen, the "subscriber" binary has successfully subscribed to "listener_topic" (confirmed by receipt of SUBACK), and will receive messages whenever someone publishes messages on this "listener_topic".**
 
 
-##17)
+##18)
 On **second** instance of the particular testDevice, run the main-function of **publisher** app, and following logs should be seen ::
   
 `Device-UUID :: [TEST-DEVICE:UUID:Key-2]`    
@@ -351,7 +362,7 @@ On **second** instance of the particular testDevice, run the main-function of **
 `PUBCOMP received for msg-id [8]`   
 
 
-##18)
+##19)
 Finally, back to **first** instance running the **subscriber**, we observe that the messages published from **publisher** are received on **subscriber** ::
 
 `Test 1`  
